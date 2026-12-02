@@ -11,7 +11,7 @@ Pulsar uses a prebuilt `llama-server.exe` and its DLLs from llama.cpp with the V
 - SHA256: `2b6eb0f84fda4fd099e356e2a52b9c46521bf9d8dcb492873ebbfb010fe6a2b`
 - Build toolchain: MSVC 19.44, Vulkan SDK 1.4.304.1, CMake + Ninja.
 
-The exact llama.cpp source snapshot is attached to the GitHub release as `llama.cpp-0.9.0-dev-source.tar.gz`; `SPIRV-Headers-source.tar.gz` is attached as well. For the next release, pin the upstream commit or tag explicitly so the binary and source are unambiguously matched.
+The exact llama.cpp source snapshot is attached to the GitHub release as `llama.cpp-0.9.0-dev-source.tar.gz`; `SPIRV-Headers-source.tar.gz` is attached as well. For future releases, pin the upstream commit or tag explicitly so the binary and source are unambiguously matched.
 
 ## Build
 

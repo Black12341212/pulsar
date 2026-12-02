@@ -64,7 +64,12 @@ Pulsar\
     models\
       qwen3-4b-instruct-2507-q4_k_m.gguf
   data\            <- создаётся при первом запуске
+  scripts\
+    fetch-model.ps1
+    verify-release.ps1
+  licenses\
   README.md
+  README.en.md
   THIRD-PARTY.md
   LICENSE
 ```
@@ -149,10 +154,14 @@ cmake --build engine-src\llama.cpp-master\build-vulkan --target llama-server
 Готовый portable-пакет собирается скриптом:
 
 ```powershell
+# slim-пакет без модели (так собирается GitHub-релиз)
+powershell -ExecutionPolicy Bypass -File scripts\package-portable.ps1 -SkipModel
+
+# полный пакет с моделью для локальной раздачи
 powershell -ExecutionPolicy Bypass -File scripts\package-portable.ps1
 ```
 
-Результат — `release\Pulsar\` с exe, движком, моделью и пустой папкой `data\`.
+Результат — `release\Pulsar\` с exe, движком, скриптами и пустой папкой `data\`.
 
 ### Scout и LoRA
 
