@@ -7,6 +7,7 @@ All notable changes to Pulsar are documented here.
 ### Security
 
 - Restrict `llama-server` CORS to localhost origins so arbitrary websites cannot call the local inference API.
+- Update `cookie` to 0.18.3 (GHSA-8wcq-xq25-7fhm, CVE-2026-140014).
 
 ## [0.2.0] - 2026-12-02
 
