@@ -65,12 +65,14 @@ async fn main() {
         .create_session("pipeline probe", "search")
         .expect("session");
 
-    let mut settings = Settings::default();
-    settings.source_count = 5;
-    settings.research_sources = 8;
-    settings.search_enabled = true;
-    settings.max_tokens = 650;
-    settings.temperature = 0.4;
+    let settings = Settings {
+        source_count: 5,
+        research_sources: 8,
+        search_enabled: true,
+        max_tokens: 650,
+        temperature: 0.4,
+        ..Settings::default()
+    };
 
     let text = "Vulkan или CUDA для llama.cpp на GTX 1650: что выбрать и почему?";
     let job = ChatJob {

@@ -182,76 +182,73 @@ impl EngineManager {
             let client = EngineClient::new(port);
             let mut ngl = ngl;
             let mut attempts = 1u32;
+            let deadline = Instant::now() + Duration::from_secs(240);
             loop {
-                let deadline = Instant::now() + Duration::from_secs(240);
-                loop {
-                    if client.health().await {
+                if client.health().await {
+                    let mut status = manager.status();
+                    status.state = "ready".into();
+                    status.message = None;
+                    status.ngl = Some(ngl);
+                    status.ctx = Some(ctx);
+                    manager.set_status(&app_handle, status);
+                    return;
+                }
+                if manager.status().state == "stopped" {
+                    return;
+                }
+                let exited = manager
+                    .child
+                    .lock()
+                    .ok()
+                    .and_then(|mut guard| {
+                        guard
+                            .as_mut()
+                            .and_then(|child| child.try_wait().ok().flatten())
+                    })
+                    .map(|status| format!("{status}"));
+                if let Some(exit) = exited {
+                    let oom = auto_gpu && attempts < 3 && ngl > 0 && log_looks_oom(&log_path_clone);
+                    if oom {
+                        ngl = next_layers(ngl, block_count);
+                        attempts += 1;
                         let mut status = manager.status();
-                        status.state = "ready".into();
-                        status.message = None;
+                        status.state = "starting".into();
                         status.ngl = Some(ngl);
-                        status.ctx = Some(ctx);
-                        manager.set_status(&app_handle, status);
-                        return;
-                    }
-                    if manager.status().state == "stopped" {
-                        return;
-                    }
-                    let exited = manager
-                        .child
-                        .lock()
-                        .ok()
-                        .and_then(|mut guard| {
-                            guard
-                                .as_mut()
-                                .and_then(|child| child.try_wait().ok().flatten())
-                        })
-                        .map(|status| format!("{status}"));
-                    if let Some(exit) = exited {
-                        let oom =
-                            auto_gpu && attempts < 3 && ngl > 0 && log_looks_oom(&log_path_clone);
-                        if oom {
-                            ngl = next_layers(ngl, block_count);
-                            attempts += 1;
-                            let mut status = manager.status();
-                            status.state = "starting".into();
-                            status.ngl = Some(ngl);
-                            status.message = Some(format!(
-                                "Не хватило видеопамяти ({exit}). Пробую {ngl} слоёв…"
-                            ));
-                            manager.set_status(&app_handle, status);
-                            tokio::time::sleep(Duration::from_millis(500)).await;
-                            if let Err(status) = manager.spawn_process(
-                                &app_handle,
-                                &paths_clone,
-                                &settings_clone,
-                                &model_path_clone,
-                                ngl,
-                                gpu.clone(),
-                                vram_mb,
-                            ) {
-                                manager.set_status(&app_handle, status);
-                                return;
-                            }
-                            continue;
-                        }
-                        let mut status = manager.status();
-                        status.state = "error".into();
                         status.message = Some(format!(
-                            "Движок завершился ({exit}). Подробности: data\\logs\\engine.log"
+                            "Не хватило видеопамяти ({exit}). Пробую {ngl} слоёв…"
                         ));
                         manager.set_status(&app_handle, status);
-                        return;
+                        tokio::time::sleep(Duration::from_millis(500)).await;
+                        if let Err(status) = manager.spawn_process(
+                            &app_handle,
+                            &paths_clone,
+                            &settings_clone,
+                            &model_path_clone,
+                            ngl,
+                            gpu.clone(),
+                            vram_mb,
+                        ) {
+                            manager.set_status(&app_handle, status);
+                            return;
+                        }
+                        continue;
                     }
-                    if Instant::now() > deadline {
-                        let mut status = manager.status();
-                        status.state = "error".into();
-                        status.message = Some("Движок не ответил за 240 секунд".into());
-                        manager.set_status(&app_handle, status);
-                        return;
-                    }
-                    tokio::time::sleep(Duration::from_millis(250)).await;
+                    let mut status = manager.status();
+                    status.state = "error".into();
+                    status.message = Some(format!(
+                        "Движок завершился ({exit}). Подробности: data\\logs\\engine.log"
+                    ));
+                    manager.set_status(&app_handle, status);
+                    return;
                 }
+                if Instant::now() > deadline {
+                    let mut status = manager.status();
+                    status.state = "error".into();
+                    status.message = Some("Движок не ответил за 240 секунд".into());
+                    manager.set_status(&app_handle, status);
+                    return;
+                }
+                tokio::time::sleep(Duration::from_millis(250)).await;
             }
         });
 
@@ -844,13 +841,13 @@ fn auto_layers(
     if total_mb == 0 || model_bytes == 0 || block_count == 0 {
         return 0;
     }
-    let model_mb = (model_bytes + MIB - 1) / MIB;
+    let model_mb = model_bytes.div_ceil(MIB);
     let free_mb = info.free_mb.unwrap_or(total_mb).min(total_mb);
     if free_mb < 512 {
         return 0;
     }
     let kv_per_8k = if kv_quant { 160 } else { 320 };
-    let kv_mb = (ctx.max(512) as u64 * kv_per_8k + 8191) / 8192;
+    let kv_mb = (ctx.max(512) as u64 * kv_per_8k).div_ceil(8192);
     let full_need = model_mb + kv_mb + GPU_COMPUTE_MB + GPU_RESERVE_MB;
     if free_mb >= full_need {
         return 99;
@@ -984,7 +981,7 @@ fn skip_value<R: Read>(reader: &mut R, ty: u32) -> Option<()> {
     match ty {
         0 | 1 | 7 => skip_bytes(reader, 1),
         2 | 3 => skip_bytes(reader, 2),
-        4 | 5 | 6 => skip_bytes(reader, 4),
+        4..=6 => skip_bytes(reader, 4),
         8 => {
             let len = read_u64(reader)?;
             skip_bytes(reader, len)
@@ -1000,7 +997,7 @@ fn skip_value<R: Read>(reader: &mut R, ty: u32) -> Option<()> {
             }
             Some(())
         }
-        10 | 11 | 12 => skip_bytes(reader, 8),
+        10..=12 => skip_bytes(reader, 8),
         _ => None,
     }
 }

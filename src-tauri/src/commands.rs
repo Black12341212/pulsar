@@ -99,7 +99,7 @@ pub fn list_models(state: State<'_, AppState>) -> Result<Vec<ModelInfo>, String>
             modified,
         });
     }
-    models.sort_by(|a, b| b.modified.cmp(&a.modified));
+    models.sort_by_key(|model| std::cmp::Reverse(model.modified));
     Ok(models)
 }
 
