@@ -1,0 +1,3 @@
+#!/bin/sh
+root="$(git rev-parse --show-toplevel)"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$root/scripts/check-repo.ps1" || exit 1

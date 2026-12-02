@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/Black12341212/pulsar/security/advisories/new
+    about: Report security-sensitive issues privately.
+  - name: Build and engine notes
+    url: https://github.com/Black12341212/pulsar/blob/main/docs/ENGINE.md
+    about: How the llama.cpp engine is built.

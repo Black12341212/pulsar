@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a reproducible problem with Pulsar
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include personal data, tokens, full chat history, or the `data\` directory.
+        Redact logs before attaching them.
+  - type: input
+    id: version
+    attributes:
+      label: Pulsar version
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 23H2 x64"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: GPU / VRAM / RAM
+      placeholder: "GTX 1650 4 GB, 16 GB RAM"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs (redacted)
+      description: Attach only the relevant lines from data\logs. Remove queries, URLs, and personal data.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I downloaded Pulsar from this repository's Releases.
+          required: true
+        - label: I verified SHA256SUMS.txt.
+          required: true
+        - label: I removed personal data from logs and screenshots.
+          required: true

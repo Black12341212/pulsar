@@ -1,0 +1,21 @@
+[package]
+name = "pulsar-search"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+chrono.workspace = true
+encoding_rs.workspace = true
+futures-util.workspace = true
+html-escape.workspace = true
+pulsar-core = { path = "../pulsar-core" }
+regex.workspace = true
+reqwest.workspace = true
+scraper.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+url.workspace = true

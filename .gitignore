@@ -1,0 +1,54 @@
+# Build outputs
+/target/
+/src-tauri/target/
+/dist/
+/release/
+/node_modules/
+/src-tauri/gen/schemas/
+
+# Local runtime data
+/data/
+/engine/
+/llm/models/
+/llm/scout/*.gguf
+/llm/loras/*.gguf
+*.gguf
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+
+# Local third-party engine sources
+/engine-src/
+/.cache/
+
+# Training workspace
+/training/.venv/
+/training/data/
+/training/runs/
+__pycache__/
+*.pyc
+
+# Secrets and local files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.snk
+*.exe
+*.dll
+*.pdb
+*.zip
+*.7z
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

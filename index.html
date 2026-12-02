@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08090b" />
+    <script>
+      (function () {
+        var themes = {
+          pulsar: "#08090b",
+          graphite: "#0b0d10",
+          taiga: "#08100d",
+          paper: "#f4efe4",
+        };
+        var root = document.documentElement;
+        try {
+          var theme = localStorage.getItem("pulsar.theme") || "pulsar";
+          if (!themes[theme]) theme = "pulsar";
+          root.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", themes[theme]);
+          root.dataset.fontUi = localStorage.getItem("pulsar.font_ui") || "system";
+          root.dataset.fontReading = localStorage.getItem("pulsar.font_reading") || "system";
+          root.dataset.backdrop =
+            localStorage.getItem("pulsar.backdrop") === "off" ? "off" : "on";
+          var scale = parseFloat(localStorage.getItem("pulsar.font_scale") || "1");
+          if (!isFinite(scale) || scale < 0.92 || scale > 1.12) scale = 1;
+          root.style.setProperty("--font-scale", String(scale));
+        } catch (e) {
+          root.dataset.theme = "pulsar";
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="/Icon.png" />
+    <title>Pulsar</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

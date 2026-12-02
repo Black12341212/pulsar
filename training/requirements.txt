@@ -1,0 +1,10 @@
+# CPU-сборка подходит для Scout и smoke-тестов.
+# Для QLoRA поставьте CUDA-сборку torch с https://pytorch.org/get-started/locally/
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.6
+numpy
+tokenizers>=0.20
+transformers>=4.48,<6
+safetensors
+sentencepiece>=0.2
+pyyaml

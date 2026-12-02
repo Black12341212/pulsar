@@ -1,0 +1,28 @@
+[package]
+name = "pulsar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pulsar — local research workstation"
+
+[lib]
+name = "pulsar_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+anyhow.workspace = true
+pulsar-brain = { path = "../crates/pulsar-brain" }
+pulsar-core = { path = "../crates/pulsar-core" }
+pulsar-search = { path = "../crates/pulsar-search" }
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tokio.workspace = true
+url.workspace = true
+uuid.workspace = true
+winreg = "0.55"
