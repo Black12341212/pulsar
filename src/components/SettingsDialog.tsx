@@ -536,7 +536,7 @@ export function SettingsDialog() {
               </button>
             </div>
             <div className="about-line">
-              <span>Pulsar {appInfo?.version ?? "0.2.0"}</span>
+              <span>Pulsar {appInfo?.version ?? "0.2.1"}</span>
               <span>{appInfo?.os}</span>
               <span>WebView2 {appInfo?.webview2 ?? "—"}</span>
             </div>

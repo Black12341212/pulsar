@@ -2950,7 +2950,7 @@ dependencies = [
 
 [[package]]
 name = "pulsar"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "pulsar-brain",
@@ -2970,7 +2970,7 @@ dependencies = [
 
 [[package]]
 name = "pulsar-brain"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "futures-util",
@@ -2986,7 +2986,7 @@ dependencies = [
 
 [[package]]
 name = "pulsar-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "rusqlite",
@@ -2998,7 +2998,7 @@ dependencies = [
 
 [[package]]
 name = "pulsar-search"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "chrono",

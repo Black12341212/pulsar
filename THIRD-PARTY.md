@@ -23,7 +23,7 @@ Pulsar использует и распространяет следующие �
 - Правообладатель: ggml-org и участники проекта
 - Лицензия: MIT
 - Репозиторий: https://github.com/ggml-org/llama.cpp
-- Версия в сборке 0.2.0: `0.9.0-dev`
+- Версия в сборке 0.2.1: `0.9.0-dev`
 - Исходный снапшот: `llama.cpp-0.9.0-dev-source.tar.gz` в релизе; SHA256 `d77e975d7ce69bdc8b6c04a564c7ef82e534d1085a7fa38c22bd7265d0c449fd`
 - Текст лицензии: `licenses/llama.cpp-LICENSE.txt`
 

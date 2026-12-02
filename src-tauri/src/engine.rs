@@ -320,6 +320,8 @@ impl EngineManager {
             .arg("--cache-reuse")
             .arg("256")
             .arg("--no-webui")
+            .arg("--cors-origins")
+            .arg("localhost")
             .arg("--jinja");
         let lora_path = paths
             .root
@@ -575,6 +577,8 @@ impl ScoutManager {
             .arg("-t")
             .arg(threads.to_string())
             .arg("--no-webui")
+            .arg("--cors-origins")
+            .arg("localhost")
             .stdin(Stdio::null())
             .stdout(Stdio::from(log));
         if let Some(err) = log_err {

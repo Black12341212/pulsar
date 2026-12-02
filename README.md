@@ -6,13 +6,13 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/Black12341212/pulsar)](https://github.com/Black12341212/pulsar/releases/latest)
 
-Версия: **0.2.0** · Интерфейс: русский · Платформа: Windows 10/11 x64
+Версия: **0.2.1** · Интерфейс: русский · Платформа: Windows 10/11 x64
 
 **Скачать:** [последний релиз](https://github.com/Black12341212/pulsar/releases/latest) · [English summary](README.en.md)
 
 ## Скачать и запустить
 
-1. Скачайте `Pulsar-0.2.0-win64-portable.zip` со страницы [Releases](https://github.com/Black12341212/pulsar/releases/latest).
+1. Скачайте `Pulsar-0.2.1-win64-portable.zip` со страницы [Releases](https://github.com/Black12341212/pulsar/releases/latest).
 2. Распакуйте архив в любую папку.
 3. Скачайте модель (~2,4 ГБ) и проверьте SHA256:
 
@@ -25,6 +25,10 @@ powershell -ExecutionPolicy Bypass -File scripts\fetch-model.ps1
 4. Запустите `Pulsar.exe`.
 
 > Exe не подписан: SmartScreen может показать предупреждение. Скачивайте только из Releases этого репозитория и проверяйте SHA256 из `SHA256SUMS.txt`.
+
+## Что нового в 0.2.1
+
+- **Закрыт локальный CORS-доступ.** `llama-server` теперь принимает CORS только от localhost, поэтому сторонние сайты не могут обращаться к локальному API движка. Приложение общается с движком из Rust, на его работу это не влияет.
 
 ## Что нового в 0.2.0
 
@@ -88,7 +92,7 @@ Pulsar\
 В релизе лежит `SHA256SUMS.txt`. Проверить скачанные файлы можно так:
 
 ```powershell
-Get-FileHash .\Pulsar-0.2.0-win64-portable.zip -Algorithm SHA256
+Get-FileHash .\Pulsar-0.2.1-win64-portable.zip -Algorithm SHA256
 ```
 
 Хеш должен совпасть со строкой в `SHA256SUMS.txt`. Для модели:

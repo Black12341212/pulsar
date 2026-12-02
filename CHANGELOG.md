@@ -2,6 +2,12 @@
 
 All notable changes to Pulsar are documented here.
 
+## [0.2.1] - 2026-12-02
+
+### Security
+
+- Restrict `llama-server` CORS to localhost origins so arbitrary websites cannot call the local inference API.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added

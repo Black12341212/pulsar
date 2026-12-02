@@ -2,7 +2,7 @@
 
 Pulsar uses a prebuilt `llama-server.exe` and its DLLs from llama.cpp with the Vulkan backend and CPU fallback.
 
-## Version used by Pulsar 0.2.0
+## Version used by Pulsar 0.2.1
 
 - llama.cpp: `0.9.0-dev` (the binary reports `commit unknown`, so the exact source snapshot is identified by the archive hash below)
 - Source archive: `engine-src/llama.cpp.tar.gz`

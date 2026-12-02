@@ -274,7 +274,7 @@ export async function invokeMock<T>(cmd: string, args?: Record<string, unknown>)
       ] as ModelInfo[] as T;
     case "app_info":
       return {
-        version: "0.2.0",
+        version: "0.2.1",
         root: "C:\\Pulsar",
         data_dir: "C:\\Pulsar\\data",
         engine_dir: "C:\\Pulsar\\engine",
